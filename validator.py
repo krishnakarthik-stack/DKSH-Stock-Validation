@@ -194,7 +194,9 @@ def evaluate_sku_logic(mp_status, tc_status, mp_stock, tc_stock, reserved_stock,
     status_check = (norm_mp_status == norm_tc_status)
     stock_check = (mp_stock_val == tc_stock_val)
     
-    if not status_check:
+    if max_0_val == "Yes":
+        action = "Set Max Products"
+    elif not status_check:
         if tc_stock_val == 0:
             action = "Change to inactive"
         else:
